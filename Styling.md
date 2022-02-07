@@ -1,11 +1,67 @@
+## How to set a theme
 You can set your own custom themes! Only a light one, a dark one or both. The following functions expect JSON strings.
 
-```
-.setLightTheme("{}")
-.setDarkTheme("{}")
-```
-
+## How to build a theme
 This is the specification of a theme. All fields are optional. Customize as you want.
+
+### Colors
+
+Colors are defined by their base color, which always is suffixed with **80** (e.g. primary80). Additionally there are several shades of the base color, which have to be defined (e.g. primary40). The lower the suffixed number, the lower the contrast (brighter in light-mode, darker in dark-mode).
+
+Static gray colors are a exception. These gray colors should be the same in light and dark themes (staticGray100 the darkest, staticGray0 the lightest).
+
+All colors are optional and will fallback to the Steuerbot-theme.
+
+#### Following colors can be defined:
+
+**gray:** used throughout components and for backgrounds
+
+<img src="https://github.com/steuerbot/ios-sdk/wiki/examples/styling/gray.jpg" width=480>
+
+**primary:** this is your brand color, the main color used in the integration. `primary80` should represent your main brand color. (default: purple)
+
+<img src="https://github.com/steuerbot/ios-sdk/wiki/examples/styling/primary.jpg" width=480>
+
+**accentCold:** accent colors, e.g. used for edit mode (default: cyan)
+
+<img src="https://github.com/steuerbot/ios-sdk/wiki/examples/styling/accentCold.jpg" width=480>
+
+**info:** Marks special information (default: blue)
+
+<img src="https://github.com/steuerbot/ios-sdk/wiki/examples/styling/info.jpg" width=480>
+
+**success:** Indicates if a action or a state was/is successfull (default: green)
+
+<img src="https://github.com/steuerbot/ios-sdk/wiki/examples/styling/success.jpg" width=480>
+
+**warning:** Informs the user that there es something unexpected happening (default: orange)
+
+<img src="https://github.com/steuerbot/ios-sdk/wiki/examples/styling/warning.jpg" width=480>
+
+**danger:** Will show the user if some error occured. Mustly indicates, that user interaction is needed. (default: red)
+
+<img src="https://github.com/steuerbot/ios-sdk/wiki/examples/styling/danger.jpg" width=480>
+
+**debug:** Marks debug-information for the developer (default: pink)
+
+<img src="https://github.com/steuerbot/ios-sdk/wiki/examples/styling/debug.jpg" width=480>
+
+**notice:** highlight colors
+
+<img src="https://github.com/steuerbot/ios-sdk/wiki/examples/styling/notice.jpg" width=480>
+
+### Text
+
+#### Font
+It can be defined, which font should be used for the headlines by the fonts name. (Fonts must be bundled with the hosting app). The fallback is the system-font.
+
+#### Headline
+lineHeight, marginTop, marginBottom and fontWeight can be defined for every level of Headlines.
+
+#### Fontsizes
+Exact font-sizes (numbers) can be defined for different text (xsmall, small, medium, large, xlarge)
+
+## Structure of a theme
 
 ```javascript
 {
